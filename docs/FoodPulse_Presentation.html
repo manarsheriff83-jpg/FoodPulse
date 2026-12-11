@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodPulse — Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF6EF;
+      --beige: #F3EBD9;
+      --beige-soft: #F8F3E8;
+      --white: #FFFFFF;
+      --border: #E8DEC8;
+      --ink: #2C221B;
+      --muted: #6E6156;
+      --terracotta: #E07A38;
+      --sage: #4A7C59;
+      --gold: #D99B26;
+      --sky: #3B7DD8;
+      --shadow: 0 24px 60px rgba(112, 85, 50, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Cheerful organic background shapes */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+    .blob-1 { width: 420px; height: 420px; background: #F4DFC8; top: -120px; left: -100px; }
+    .blob-2 { width: 380px; height: 380px; background: #DCEAD7; bottom: -100px; right: -80px; }
+    .blob-3 { width: 280px; height: 280px; background: #F9EBC7; top: 40%; left: 55%; }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      height: 52px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .progress-track {
+      width: 240px;
+      height: 6px;
+      background: var(--beige);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold), var(--sage));
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 40px 16px;
+      min-height: 0;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      height: 100%;
+      max-height: 670px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 40px 48px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      animation: slideIn 0.35s cubic-bezier(.2,.8,.2,1);
+    }
+    .slide.active { display: flex; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      background: #FDF0E6;
+      border: 1px solid #F7D7BE;
+      padding: 6px 14px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+    .pill.sage { color: var(--sage); background: #EDF5EE; border-color: #CCE2CF; }
+    .pill.gold { color: #A67312; background: #FDF6E2; border-color: #F3DFAA; }
+
+    h1, h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: 52px; line-height: 1.08; margin-bottom: 14px; }
+    h2 { font-size: 34px; line-height: 1.15; margin-bottom: 16px; }
+    h3 { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+
+    .lead {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    /* Layout helpers */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .card {
+      background: var(--beige-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+    .card.white { background: var(--white); }
+    .card.warm { background: linear-gradient(135deg, #FDF5EA 0%, #FAF0DF 100%); border-color: #EED9BC; }
+    .card.sage-bg { background: linear-gradient(135deg, #F2F7F3 0%, #E7F1E9 100%); border-color: #CBE0CF; }
+
+    /* Hero Cover Slide */
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 32px;
+      height: 100%;
+      align-items: center;
+    }
+    .hero-side {
+      background: linear-gradient(160deg, #F5ECD9 0%, #EBDCC2 100%);
+      border: 1px solid #E3D1B2;
+      border-radius: 22px;
+      padding: 28px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(232, 222, 200, 0.9);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stat-tile .num { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700; color: var(--terracotta); }
+    .stat-tile .txt { font-size: 13px; color: var(--muted); font-weight: 600; text-align: right; }
+
+    .team-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .member-chip {
+      background: var(--beige-soft);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    ul.clean li {
+      font-size: 15px;
+      line-height: 1.48;
+      color: #42372F;
+      padding-left: 22px;
+      position: relative;
+    }
+    ul.clean li::before {
+      content: "✦";
+      color: var(--terracotta);
+      position: absolute;
+      left: 0;
+      font-size: 13px;
+      top: 1px;
+    }
+
+    code {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      background: #EFE7D8;
+      color: #7C3D12;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    /* Timeline steps */
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--terracotta);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-num.sage { background: var(--sage); }
+    .step-num.gold { background: var(--gold); }
+
+    /* Architecture */
+    .arch-flow {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+    .arch-box {
+      flex: 1;
+      background: var(--beige-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .arch-box.highlight { background: #FDF5EA; border-color: #EBC9A6; }
+    .arch-box.highlight-sage { background: #EFF6F0; border-color: #C3DEC7; }
+    .arch-arrow {
+      display: flex;
+      align-items: center;
+      font-size: 22px;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* Schema chips */
+    .schema-hub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .tbl-chip {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(110, 85, 50, 0.04);
+    }
+    .tbl-chip span { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+
+    /* Browser Mockup Frame */
+    .browser {
+      background: var(--beige-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(90, 70, 45, 0.08);
+    }
+    .browser-bar {
+      height: 28px;
+      background: #EFE7D8;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 6px;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot.r { background: #E57373; }
+    .dot.y { background: #FFD54F; }
+    .dot.g { background: #81C784; }
+    .browser-url {
+      margin-left: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.7);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .shot {
+      width: 100%;
+      display: block;
+      object-fit: contain;
+      background: #fff;
+      max-height: 365px;
+      transition: transform 0.25s ease;
+    }
+    .browser:hover .shot { transform: scale(1.015); }
+
+    /* Router tags */
+    .router-list { display: flex; flex-direction: column; gap: 10px; }
+    .router-item {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      background: var(--beige-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+    .router-badge {
+      font-family: 'Cascadia Code', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--ink);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 7px;
+      min-width: 115px;
+      text-align: center;
+    }
+
+    /* Footer controls */
+    .controls {
+      position: relative;
+      z-index: 2;
+      height: 60px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; align-items: center; }
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #D9CEB8;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-dot.active { width: 24px; background: var(--terracotta); }
+
+    .btn-group { display: flex; gap: 8px; }
+    button {
+      font-family: inherit;
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 2px 8px rgba(100, 75, 45, 0.05);
+    }
+    button:hover { background: var(--beige); transform: translateY(-1px); }
+    button.primary {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+    }
+    button.primary:hover { background: #CC692B; }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 34, 27, 0.45);
+      backdrop-filter: blur(6px);
+      z-index: 20;
+      padding: 36px;
+      overflow-y: auto;
+    }
+    .overview-modal.open { display: block; }
+    .overview-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .ov-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ov-card:hover, .ov-card.current { border-color: var(--terracotta); transform: translateY(-2px); }
+    .ov-num { font-size: 12px; font-weight: 700; color: var(--terracotta); margin-bottom: 6px; }
+    .ov-title { font-family: 'Fraunces', serif; font-size: 17px; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <header class="topbar">
+    <div class="brand-mini">🌾 FoodPulse · Market Intelligence</div>
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+    <div id="slide-label">Slide 1 of 12</div>
+  </header>
+
+  <main class="stage">
+    <!-- SLIDE 1: HERO -->
+    <section class="slide active" data-title="FoodPulse Overview">
+      <div class="hero-wrap">
+        <div>
+          <span class="pill">🌾 Graduation &amp; AI Platform</span>
+          <h1>FoodPulse</h1>
+          <p class="lead">AI-powered food price prediction &amp; market intelligence platform for Egypt — turning historical WFP prices, USD/EGP exchange rates, and ML models into a live API &amp; interactive dashboard.</p>
+          <div style="margin-top: 24px;">
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);">Presented By</div>
+            <div class="team-row">
+              <span class="member-chip">Manar Waleed</span>
+              <span class="member-chip">Arwa Waleed</span>
+              <span class="member-chip">Mai Waleed</span>
+              <span class="member-chip">Abdelrahman Eissa</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--ink);">Platform at a Glance</div>
+          <div class="stat-tile"><span class="num">2,424</span><span class="txt">Monthly Price Observations<br/>Aug 2010 → Apr 2025</span></div>
+          <div class="stat-tile"><span class="num">30 / 14</span><span class="txt">Total Commodities<br/>14 Still Tracked</span></div>
+          <div class="stat-tile"><span class="num">23</span><span class="txt">FastAPI Endpoints<br/>6 Streamlit Pages</span></div>
+          <div class="stat-tile"><span class="num">59 / 59</span><span class="txt">Automated Tests<br/>100% Passing</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM & IDEA -->
+    <section class="slide" data-title="Problem & Vision">
+      <div>
+        <span class="pill">01 · The Idea</span>
+        <h2>Turning Raw Price Chaos into Market Clarity</h2>
+        <div class="grid-2" style="margin-top: 10px;">
+          <div class="card">
+            <h3>Before FoodPulse</h3>
+            <ul class="clean">
+              <li>WFP food prices &amp; USD/EGP rates scattered across separate files with missing months.</li>
+              <li>Renamed national series (<code>National Average</code> vs <code>Cairo (national average)</code>) and mixed units (<code>KG</code>, <code>L</code>, <code>Dozen</code>).</li>
+              <li>Hard to tell <strong>real food scarcity</strong> apart from <strong>currency depreciation</strong>.</li>
+              <li>ML notebooks stay static — no live forecasts, back-testing, or user interface.</li>
+            </ul>
+          </div>
+          <div class="card sage-bg">
+            <h3>With FoodPulse</h3>
+            <ul class="clean">
+              <li>Clean monthly pipeline merging prices with <strong>189 months</strong> of USD/EGP rates.</li>
+              <li>Live <strong>1–12 month forecasts</strong> with uncertainty bands &amp; MAD guardrails.</li>
+              <li>Built-in <strong>back-testing (<code>as_of</code>)</strong> and automatic accuracy tracking in the DB.</li>
+              <li>6-page interactive dashboard for trends, anomalies, seasonality &amp; FX insights.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card warm" style="padding: 14px 20px; font-size: 14px; color: #5B3E1E;">
+        <strong>Core Principle:</strong> Every number in the dashboard comes live from the FastAPI backend — never directly from CSVs or the database.
+      </div>
+    </section>
+
+    <!-- SLIDE 3: DATA PIPELINE -->
+    <section class="slide" data-title="Data Pipeline">
+      <div>
+        <span class="pill sage">02 · Data Engineering</span>
+        <h2>From Raw Sources to Clean Monthly Series</h2>
+        <div class="grid-3" style="margin-top: 8px;">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Integrate</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.55;"><code>build_integrated_dataset.py</code> combines WFP Egypt prices with daily + monthly USD/EGP exchange rates using backward <code>merge_asof</code>.</p>
+          </div>
+          <div class="card">
+            <div class="step-num gold">2</div>
+            <h3>Clean &amp; Contract</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.55;"><code>import_team_dataset.py</code> merges overlapping national series, normalizes dates to the 1st of each month, and drops series with &lt; 6 rows.</p>
+          </div>
+          <div class="card">
+            <div class="step-num sage">3</div>
+            <h3>Seed Database</h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.55;"><code>seed_db.py</code> loads <strong>2,424</strong> prices, <strong>189</strong> FX rows, <strong>30</strong> commodities across <strong>7</strong> categories into PostgreSQL or SQLite.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card warm" style="display:flex;align-items:center;justify-content:space-between;gap:20px;">
+        <div>
+          <h3>Freshness Rule (<code>FRESH_MONTHS = 6</code>)</h3>
+          <p style="font-size:14px;color:var(--muted);">Only the <strong>14 still-tracked commodities</strong> (with prices in the last 6 months) are forecast. The 16 older commodities (stopped ≤ 2022) stay accessible in history &amp; analytics.</p>
+        </div>
+        <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:700;color:var(--terracotta);white-space:nowrap;">14 / 30</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ARCHITECTURE -->
+    <section class="slide" data-title="System Architecture">
+      <div>
+        <span class="pill">03 · Architecture</span>
+        <h2>Clean Layered Architecture</h2>
+        <div class="arch-flow">
+          <div class="arch-box">
+            <div style="font-size:26px;">📦</div>
+            <h3>Inputs</h3>
+            <p style="font-size:13px;color:var(--muted);">Processed CSVs<br/><code>ml_models/</code><br/><code>model_meta.json</code></p>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box">
+            <div style="font-size:26px;">🗄️</div>
+            <h3>Database</h3>
+            <p style="font-size:13px;color:var(--muted);">PostgreSQL 16 (Prod)<br/>SQLite (Dev)<br/>SQLAlchemy 2.0 ORM</p>
+          </div>
+          <div class="arch-arrow">↔</div>
+          <div class="arch-box highlight">
+            <div style="font-size:26px;">⚙️</div>
+            <h3>FastAPI Backend</h3>
+            <p style="font-size:13px;color:var(--muted);">5 Routers · 23 APIs<br/>Calendar Features<br/>ModelRegistry</p>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box highlight-sage">
+            <div style="font-size:26px;">🖥️</div>
+            <h3>Streamlit UI</h3>
+            <p style="font-size:13px;color:var(--muted);">6 Interactive Pages<br/>Plotly Charts<br/>5-Min Cache</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Port 8000 · API Layer</h3><p style="font-size:14px;color:var(--muted);">Validates requests with Pydantic 2, loads ML models once at startup, and exposes Swagger docs at <code>/docs</code>.</p></div>
+        <div class="card"><h3>Port 8501 · Frontend Layer</h3><p style="font-size:14px;color:var(--muted);">Talks exclusively via <code>core/api.py</code> over HTTP JSON, with graceful errors if the API is offline.</p></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: DATABASE -->
+    <section class="slide" data-title="Database Schema">
+      <div>
+        <span class="pill gold">04 · Database Design</span>
+        <h2>Star-Schema Relational Model (9 Tables)</h2>
+        <div class="grid-2" style="margin-top: 8px;">
+          <div class="card">
+            <h3>Dimensions &amp; Facts</h3>
+            <div class="schema-hub">
+              <div class="tbl-chip">countries<span>Egypt (EGY, EGP)</span></div>
+              <div class="tbl-chip">markets<span>National Average</span></div>
+              <div class="tbl-chip">categories<span>7 food groups</span></div>
+              <div class="tbl-chip">commodities<span>30 items + units</span></div>
+              <div class="tbl-chip" style="border-color:var(--terracotta);">prices (fact)<span>2,424 monthly obs</span></div>
+              <div class="tbl-chip">economic_indicators<span>USD/EGP, CPI, infl.</span></div>
+              <div class="tbl-chip">weather<span>Schema-ready</span></div>
+            </div>
+          </div>
+          <div class="card sage-bg">
+            <h3>Forecast Persistence</h3>
+            <ul class="clean">
+              <li><code>forecast_runs</code> + <code>forecast_points</code> store every prediction run and its monthly steps.</li>
+              <li><strong>No Duplicates:</strong> Unique on <code>(commodity, market, base_date, horizon, model)</code> — repeats increment <code>request_count</code>.</li>
+              <li><strong>Live Accuracy:</strong> Joins stored predictions with real prices as they arrive to compute MAE, MAPE &amp; range hit rate.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);">Optimized with composite index <code>ix_price_lookup (commodity_id, market_id, date)</code> and <code>ON DELETE CASCADE</code> integrity.</div>
+    </section>
+
+    <!-- SLIDE 6: ML & FORECASTING -->
+    <section class="slide" data-title="ML & Forecasting">
+      <div>
+        <span class="pill">05 · Machine Learning</span>
+        <h2>3 Models + Recursive Forecasting Engine</h2>
+        <div class="grid-3" style="margin-bottom: 16px;">
+          <div class="card warm">
+            <h3>Price Model (Team)</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:8px;">Random Forest (<code>foodpulse_random_forest.pkl</code>) for <strong>6 commodities</strong>: Beans, Lentils, Pasta, Rice, Sugar, Tomatoes.</p>
+            <div style="font-size:13px;font-weight:700;color:var(--terracotta);">MAE 1.30 EGP · RMSE 2.13 · MAPE 6.72%</div>
+          </div>
+          <div class="card">
+            <h3>Trend Model</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.5;">Classifies <code>up</code> / <code>stable</code> / <code>down</code> (±2%). Synced directly with the team price model so forecast &amp; trend never contradict.</p>
+          </div>
+          <div class="card">
+            <h3>Anomaly Model</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.5;"><code>IsolationForest</code> on <code>pct_change_1</code> and <code>zscore_6</code> to surface sudden abnormal price shocks.</p>
+          </div>
+        </div>
+        <div class="card sage-bg">
+          <ul class="clean">
+            <li><strong>Calendar-Aware Features (<code>features.py</code>):</strong> Re-indexes each series onto a full monthly grid so lags never jump over missing months.</li>
+            <li><strong>Guardrail &amp; Uncertainty:</strong> Clips recursive monthly moves to <code>median ± 2.5 × MAD</code> and scales confidence bands by <code>√step</code>.</li>
+          </ul>
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- SLIDE 7: BACKEND API -->
+    <section class="slide" data-title="Backend API">
+      <div>
+        <span class="pill sage">06 · Backend API</span>
+        <h2>FastAPI REST Endpoints (23 Routes)</h2>
+        <div class="router-list">
+          <div class="router-item"><span class="router-badge">meta.py</span><span><code>/api/health</code>, <code>/countries</code>, <code>/markets</code>, <code>/commodities</code>, <code>/models/status</code>, <code>POST /models/reload</code></span></div>
+          <div class="router-item"><span class="router-badge">prices.py</span><span><code>/api/prices</code> (monthly series + stats), <code>/api/prices/latest</code> (fresh commodities first)</span></div>
+          <div class="router-item"><span class="router-badge">analytics.py</span><span><code>/summary</code>, <code>/top-movers</code>, <code>/volatility</code>, <code>/correlation</code>, <code>/seasonality</code>, <code>/currency-view</code>, <code>/compare-markets</code></span></div>
+          <div class="router-item"><span class="router-badge">predictions.py</span><span><code>POST /api/predict/price</code> (live &amp; <code>as_of</code> back-test), <code>POST /predict/trend</code>, <code>/trends</code>, <code>/anomalies</code></span></div>
+          <div class="router-item"><span class="router-badge">forecasts.py</span><span><code>GET /api/forecasts</code>, <code>/api/forecasts/accuracy</code>, <code>GET/DELETE /api/forecasts/{id}</code></span></div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);">Fault-tolerant <code>ModelRegistry</code>: if a model fails to load, the API stays online and reports the exact reason in <code>/api/models/status</code>.</div>
+    </section>
+
+    <!-- SLIDE 8: DASHBOARD -->
+    <section class="slide" data-title="UI · Dashboard">
+      <div>
+        <span class="pill">07 · Frontend Showcase</span>
+        <h2>Market Overview Dashboard</h2>
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="browser-url">localhost:8501 · Dashboard</span>
+          </div>
+          <img class="shot" src="screenshots/dashboard.png" alt="Dashboard" />
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:8px;">
+        <div class="card" style="padding:12px 16px;font-size:13px;"><strong>4 Headline KPIs:</strong> 12m &amp; 1m basket change, USD/EGP, anomalies</div>
+        <div class="card" style="padding:12px 16px;font-size:13px;"><strong>Top Movers:</strong> Color-blind-safe red ▲ / blue ▼ bars</div>
+        <div class="card" style="padding:12px 16px;font-size:13px;"><strong>Trend Signals:</strong> Next-month direction + latest prices table</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PRICES & FORECAST -->
+    <section class="slide" data-title="UI · Explorer & Forecast">
+      <div>
+        <span class="pill sage">07 · Frontend Showcase</span>
+        <h2>Price Explorer &amp; Live Forecasting</h2>
+        <div class="grid-2">
+          <div class="browser">
+            <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="browser-url">Price Explorer (EGP / USD)</span></div>
+            <img class="shot" style="max-height:330px;" src="screenshots/prices.png" alt="Prices" />
+          </div>
+          <div class="browser">
+            <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="browser-url">Forecast &amp; Back-Testing</span></div>
+            <img class="shot" style="max-height:330px;" src="screenshots/forecast.png" alt="Forecast" />
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="card" style="padding:12px 16px;font-size:13px;">Switch between <strong>EGP</strong> and <strong>USD</strong>, slide any date window, and export CSVs.</div>
+        <div class="card" style="padding:12px 16px;font-size:13px;">Run <strong>1–12 month forecasts</strong> or back-test from a past month against actuals.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: ANOMALIES & INSIGHTS -->
+    <section class="slide" data-title="UI · Anomalies & Insights">
+      <div>
+        <span class="pill gold">07 · Frontend Showcase</span>
+        <h2>Anomaly Detection &amp; Economic Insights</h2>
+        <div class="grid-2">
+          <div class="browser">
+            <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="browser-url">Anomaly Detection</span></div>
+            <img class="shot" style="max-height:330px;" src="screenshots/anomalies.png" alt="Anomalies" />
+          </div>
+          <div class="browser">
+            <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="browser-url">Market Insights</span></div>
+            <img class="shot" style="max-height:330px;" src="screenshots/insights.png" alt="Insights" />
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="card" style="padding:12px 16px;font-size:13px;">Click any flagged row to highlight shocks along the commodity's price timeline.</div>
+        <div class="card" style="padding:12px 16px;font-size:13px;">USD/EGP correlation heatmap, seasonality, EGP vs USD 100-index &amp; volatility.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: TESTING & DEVOPS -->
+    <section class="slide" data-title="Testing & DevOps">
+      <div>
+        <span class="pill sage">08 · Quality &amp; DevOps</span>
+        <h2>Tested End-to-End &amp; Docker Ready</h2>
+        <div class="grid-2" style="align-items:center;">
+          <div class="browser">
+            <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="browser-url">Data &amp; Models Status</span></div>
+            <img class="shot" style="max-height:345px;" src="screenshots/system.png" alt="System" />
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card warm">
+              <div style="font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:var(--sage);">59 / 59 Passing</div>
+              <div style="font-size:14px;color:var(--muted);">Automated test suite verified on real data &amp; models</div>
+            </div>
+            <div class="card">
+              <ul class="clean">
+                <li><strong>32 Backend Tests:</strong> API endpoints, DB storage, accuracy, and notebook parity (114 rows, MAE ≈ 1.30).</li>
+                <li><strong>27 Frontend Tests:</strong> Headless <code>Streamlit AppTest</code> (live API + API-down resilience).</li>
+                <li><strong>Docker Compose:</strong> <code>db</code> (Postgres 16) + <code>api</code> + <code>ui</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- SLIDE 12: CLOSING -->
+    <section class="slide" data-title="Summary & Future">
+      <div>
+        <span class="pill">09 · Wrap-Up</span>
+        <h2>Thank You — Any Questions?</h2>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="card sage-bg">
+            <h3>What We Delivered</h3>
+            <ul class="clean">
+              <li>Complete <strong>Data → ML → DB → API → UI</strong> platform.</li>
+              <li>Real WFP Egypt dataset (2010–2025) + USD/EGP integration.</li>
+              <li>Team Random Forest price model live in production.</li>
+              <li>59 automated tests passing &amp; Docker-ready architecture.</li>
+            </ul>
+          </div>
+          <div class="card warm">
+            <h3>Future Roadmap</h3>
+            <ul class="clean">
+              <li>Plug in team-trained <strong>Trend</strong> &amp; <strong>Anomaly</strong> models (zero code changes).</li>
+              <li>Add monthly <strong>CPI / Inflation</strong> &amp; regional <strong>Weather</strong> feeds.</li>
+              <li>Expand coverage to more commodities &amp; governorate markets.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;padding:16px 22px;">
+        <div style="font-size:14px;"><strong>Team:</strong> Manar Waleed · Arwa Waleed · Mai Waleed · Abdelrahman Eissa</div>
+        <div style="font-size:13px;color:var(--muted);"><code>localhost:8501</code> · <code>localhost:8000/docs</code></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls">
+    <div class="dots" id="dots"></div>
+    <span style="font-size:12px;">Keys: <code>←</code> <code>→</code> navigate · <code>G</code> slide grid · <code>F</code> fullscreen</span>
+    <div class="btn-group">
+      <button onclick="toggleOverview()">Grid</button>
+      <button onclick="go(-1)">← Prev</button>
+      <button class="primary" onclick="go(1)">Next →</button>
+    </div>
+  </footer>
+
+  <div class="overview-modal" id="overview" onclick="if(event.target===this)toggleOverview()">
+    <div class="overview-grid" id="ov-grid"></div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const progress = document.getElementById('progress');
+    const label = document.getElementById('slide-label');
+    const dotsEl = document.getElementById('dots');
+    const ov = document.getElementById('overview');
+    const ovGrid = document.getElementById('ov-grid');
+    let idx = 0;
+
+    slides.forEach((s, i) => {
+      const d = document.createElement('div');
+      d.className = 'nav-dot';
+      d.onclick = () => { idx = i; render(); };
+      dotsEl.appendChild(d);
+
+      const c = document.createElement('div');
+      c.className = 'ov-card';
+      c.innerHTML = `<div class="ov-num">SLIDE ${i + 1}</div><div class="ov-title">${s.dataset.title || 'Slide'}</div>`;
+      c.onclick = () => { idx = i; toggleOverview(); render(); };
+      ovGrid.appendChild(c);
+    });
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === idx));
+      [...ovGrid.children].forEach((c, i) => c.classList.toggle('current', i === idx));
+      label.textContent = `Slide ${idx + 1} of ${slides.length}`;
+      progress.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    }
+
+    function go(d) {
+      idx = Math.max(0, Math.min(slides.length - 1, idx + d));
+      render();
+    }
+
+    function toggleOverview() {
+      ov.classList.toggle('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      else if (e.key.toLowerCase() === 'g') toggleOverview();
+      else if (e.key.toLowerCase() === 'f') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      } else if (e.key === 'Escape' && ov.classList.contains('open')) toggleOverview();
+    });
+
+    render();
+  </script>
+</body>
+</html>
